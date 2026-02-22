@@ -76,12 +76,12 @@ export default function DashboardProfilePage() {
     const res = profile
       ? await api.profile.update(form)
       : await api.profile.create(form);
-
+    console.log(res)
     if (res.success) {
       setSuccess('Profile saved successfully!');
       setProfile(res.content as Profile);
-      refreshUser();
-      setTimeout(() => setSuccess(''), 3000);
+      // refreshUser();
+      // setTimeout(() => setSuccess(''), 3000);
     } else {
       setError(!res.success ? res.content.message || 'Failed to save profile' : 'Failed');
     }
